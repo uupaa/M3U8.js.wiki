@@ -27,6 +27,7 @@ console.dir( M3U.parse(source) );
 
 ```
 {
+  VERSION:  3,
   CACHE:    false,
   DURATION: 0,
   END:      false,
@@ -37,8 +38,7 @@ console.dir( M3U.parse(source) );
     RESOLUTION: "432x768"
   ],
   MASTER:   true,
-  SEQUENCE: 0,
-  VERSION:  3
+  SEQUENCE: 0
 }
 ```
 
