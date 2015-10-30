@@ -1,7 +1,7 @@
 M3U.js は、M3U や M3U8 ファイルをパースする機能を提供します。
 
 ```js
-var str = "\n\
+var m3u8 = "\n\
 #EXTM3U\n\
 #EXT-X-VERSION:3\n\
 #EXT-X-ALLOW-CACHE:NO\n\
@@ -15,11 +15,12 @@ media_w1360442349_1460.ts\n\
 media_w1360442349_1461.ts\n\
 ";
 
-var m3u = M3U.parse(str);
+var obj = M3U.parse(m3u8); // -> JSON Object. { version: 3, duration: 2, ... }
+var m3u = M3U.build(obj);  // -> M3U8 String. "EXTM3U\n...."
 
-m3u.version           // -> 3
-m3u.duration          // -> 2
-m3u.sequence          // -> 1459
-m3u.file[0].duration  // -> 0.858
-m3u.file[0].url       // -> media_w1360442349_1459.ts
+obj.version           // -> 3
+obj.duration          // -> 2
+obj.sequence          // -> 1459
+obj.file[0].duration  // -> 0.858
+obj.file[0].url       // -> media_w1360442349_1459.ts
 ```
