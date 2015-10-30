@@ -28,17 +28,13 @@ console.dir( M3U.parse(source) );
 ```
 {
   VERSION:  3,
-  CACHE:    false,
-  DURATION: 0,
-  END:      false,
+  MASTER:   true,
   LINK: [
     URL:        "chunklist_w1076224352.m3u8",
-    BANDWIDTH:  710852,
+    BANDWIDTH:  "710852",
     CODECS:     "avc1.66.30,mp4a.40.2",
     RESOLUTION: "432x768"
-  ],
-  MASTER:   true,
-  SEQUENCE: 0
+  ]
 }
 ```
 
@@ -52,7 +48,7 @@ console.dir( M3U.parse(source) );
 | CACHE:Boolean = false     | has EXT-X-ALLOW-CACHE = "YES" |
 | DURATION:Number = 0       | EXT-X-TARGETDURATION value    |
 | SEQUENCE:UINT8 = 0        | EXT-X-MEDIA-SEQUENCE value    |
-| LINK:StreamInfoArray = [] | `[{ URL, BANDWIDTH, CODECS, RESOLUTION }, ...]` <br> or `[{ URL, DURATION, TITLE}, ...]` |
+| LINK:StreamInfoArray = [] | `[{ URL:String, BANDWIDTH:String, CODECS:String, RESOLUTION:String }, ...]` <br> or `[{ URL:String, DURATION:String, TITLE:String }, ...]` |
 
 
 ## M3U.build
