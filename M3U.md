@@ -14,6 +14,33 @@ see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#pu
 
 M3U.parse(**str**:M3UFormatString):M3UObject は、M3U8 フォーマットの文字列を Object に変換します。
 
+```js
+var source = '\n\
+#EXTM3U\n\
+#EXT-X-VERSION:3\n\
+#EXT-X-STREAM-INF:BANDWIDTH=710852,CODECS="avc1.66.30,mp4a.40.2",RESOLUTION=432x768\n\
+chunklist_w1076224352.m3u8\n\
+';
+
+console.dir( M3U.parse(source) );
+```
+
+```
+{
+  CACHE:    false,
+  DURATION: 0,
+  END:      false,
+  LINK: [
+    URL:        "chunklist_w1076224352.m3u8",
+    BANDWIDTH:  710852,
+    CODECS:     "avc1.66.30,mp4a.40.2",
+    RESOLUTION: "432x768"
+  ],
+  MASTER:   true,
+  SEQUENCE: 0,
+  VERSION:  3
+}
+```
 
 ### M3UObject properties
 
