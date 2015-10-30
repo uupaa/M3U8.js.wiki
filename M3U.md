@@ -48,8 +48,22 @@ console.dir( M3U.parse(source) );
 | CACHE:Boolean = false     | has EXT-X-ALLOW-CACHE = "YES" |
 | DURATION:Number = 0       | EXT-X-TARGETDURATION value    |
 | SEQUENCE:UINT8 = 0        | EXT-X-MEDIA-SEQUENCE value    |
-| LINK:StreamInfoArray = [] | `[{ URL:String, BANDWIDTH:String, CODECS:String, RESOLUTION:String }, ...]` <br> or `[{ URL:String, DURATION:String, TITLE:String }, ...]` |
+| LINK:StreamInfoArray = [] | `[{ M3UMasterObject }, ...]` <br> or `[{ M3UIndexObject }, ...]` |
 
+```js
+M3UMasterObject = {
+  URL:        String,
+  BANDWIDTH:  String,
+  CODECS:     String,
+  RESOLUTION: String
+};
+
+M3UIndexObject = {
+  URL:        String,
+  DURATION:   String,
+  TITLE:      String
+};
+```
 
 ## M3U.build
 
