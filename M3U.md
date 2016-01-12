@@ -3,6 +3,15 @@
 Spec exists into the WebModule namespace.
 see: [publish to global](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)
 
+## Namespace
+
+M3U.js is located in global.WebModule.M3U.
+To invoke more easily, [it can also be placed in global.M3U](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global).
+
+> M3U.js の名前空間は global.WebModule.M3U です。
+> より手軽に呼び出せるように、[global.M3U に配置することも可能です](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)。
+
+
 
 ## API
 
@@ -87,5 +96,4 @@ console.dir( M3U.parse(source) );
 ## M3U.build
 
 M3U.build(**obj**:M3UMasterObject|M3UIndexObject):M3UFormatString は、**obj** から MasterPlayList または IndexPlayList を復元します。
-
 
