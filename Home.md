@@ -1,4 +1,4 @@
-M3U.js は、M3U や M3U8 ファイルをパースする機能を提供します。
+M3U.js は、HSL で使用する M3U/M3U8 形式の文字列を分解し復元する機能を提供します。
 
 ```js
 var m3u8 = "\n\
@@ -24,3 +24,6 @@ obj.SEQUENCE          // -> 1459
 obj.LINK[0].DURATION  // -> "0.858"
 obj.LINK[0].URL       // -> "media_w1360442349_1459.ts"
 ```
+
+[M3U/M3U8 の使われ方についても御覧ください。](https://blogs.akamai.com/jp/2013/02/-1---http-live-streaminghls.html)
+
