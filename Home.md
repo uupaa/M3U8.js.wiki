@@ -1,4 +1,4 @@
-M3U.js は、HSL で使用する M3U/M3U8 形式の文字列を分解し復元する機能を提供します。
+M3U.js は、HSL(HTTP Live Streaming) で使用する M3U/M3U8 形式の文字列を分解し復元する機能を提供します。
 
 ```js
 var m3u8 = "\n\
