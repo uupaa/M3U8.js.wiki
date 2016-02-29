@@ -32,34 +32,34 @@ M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存�
 
 ### M3UMasterObject properties
 
-`{ VERSION, MASTER, LINK:[{ URL, CODECS, BANDWIDTH, RESOLUTION }, ...] }`
+`{ VERSION, MASTER, STREAM:[{ URL, CODECS, BANDWIDTH, RESOLUTION }, ...] }`
 
-| properties                    |                               |
-|-------------------------------|-------------------------------|
-| **MASTER**:Boolean = true     | MasterPlayList で true になります |
-| **VERSION**:UINT8 = 0         | EXT-X-VERSION の値です                    |
-| **LINK**:StreamInfoArray = [] | `[{ URL, CODECS, BANDWIDTH, RESOLUTION }, ...]` の値の配列です |
-| **LINK.URL**:String           | m3u8 ファイルパスです |
-| **LINK.BANDWIDTH**:String     | 帯域の指定です 省略される場合があります |
-| **LINK.CODECS**:String        | Codec の指定です 省略される場合があります |
-| **LINK.RESOLUTION**:String    | 解像度の指定です 省略される場合があります |
+| properties                      |                               |
+|---------------------------------|-------------------------------|
+| **MASTER**:Boolean = true       | MasterPlayList で true になります |
+| **VERSION**:UINT8 = 0           | EXT-X-VERSION の値です                    |
+| **STREAM**:StreamInfoArray = [] | `[{ URL, CODECS, BANDWIDTH, RESOLUTION }, ...]` の値の配列です |
+| **STREAM.URL**:String           | m3u8 ファイルパスです |
+| **STREAM.BANDWIDTH**:String     | 帯域の指定です 省略される場合があります |
+| **STREAM.CODECS**:String        | Codec の指定です 省略される場合があります |
+| **STREAM.RESOLUTION**:String    | 解像度の指定です 省略される場合があります |
 
 ### M3UIndexObject properties
 
-`{ VERSION, INDEX, END, CACHE, DURATION, SEQUENCE, LINK:[{ URL, DURATION, TITLE }, ...] }`
+`{ VERSION, INDEX, END, CACHE, DURATION, SEQUENCE, STREAM:[{ URL, DURATION, TITLE }, ...] }`
 
-| M3UIndexObject                |                               |
-|-------------------------------|-------------------------------|
-| **INDEX**:Boolean = true      | IndexPlayList で true になります |
-| **VERSION**:UINT8 = 0         | EXT-X-VERSION の値です                    |
-| **END**:Boolean = false       | EXT-X-ENDLIST が有れば true になります    |
-| **CACHE**:Boolean = false     | EXT-X-ALLOW-CACHE = "YES" が有れば true になります |
-| **DURATION**:Number = 0       | EXT-X-TARGETDURATION の値です    |
-| **SEQUENCE**:UINT8 = 0        | EXT-X-MEDIA-SEQUENCE の値です    |
-| **LINK**:StreamInfoArray = [] | `[{ URL, DURATION, TITLE }, ...]` の値の配列です |
-| **LINK.URL**:String           | m3u8 ファイルパスです            |
-| **LINK.DURATION**:String      | 再生時間の指定で                 |
-| **LINK.TITLE**:String         | タイトル/曲目です 省略される場合があります |
+| M3UIndexObject                  |                               |
+|---------------------------------|-------------------------------|
+| **INDEX**:Boolean = true        | IndexPlayList で true になります |
+| **VERSION**:UINT8 = 0           | EXT-X-VERSION の値です                    |
+| **END**:Boolean = false         | EXT-X-ENDLIST が有れば true になります    |
+| **CACHE**:Boolean = false       | EXT-X-ALLOW-CACHE = "YES" が有れば true になります |
+| **DURATION**:Number = 0         | EXT-X-TARGETDURATION の値です    |
+| **SEQUENCE**:UINT8 = 0          | EXT-X-MEDIA-SEQUENCE の値です    |
+| **STREAM**:StreamInfoArray = [] | `[{ URL, DURATION, TITLE }, ...]` の値の配列です |
+| **STREAM.URL**:String           | m3u8 ファイルパスです            |
+| **STREAM.DURATION**:String      | 再生時間の指定で                 |
+| **STREAM.TITLE**:String         | タイトル/曲目です 省略される場合があります |
 
 ### 例: MasterPlayList のパース
 
@@ -78,7 +78,7 @@ console.dir( M3U.parse(source) );
 > {
 >   VERSION:  3,
 >   MASTER:   true,
->   LINK: [
+>   STREAM: [
 >     URL:        "chunklist_w1076224352.m3u8",
 >     BANDWIDTH:  "710852",
 >     CODECS:     "avc1.66.30,mp4a.40.2",
@@ -92,4 +92,3 @@ console.dir( M3U.parse(source) );
 ## M3U.build
 
 M3U.build(**obj**:M3UMasterObject|M3UIndexObject):M3UFormatString は、**obj** から MasterPlayList または IndexPlayList を復元します。
-
