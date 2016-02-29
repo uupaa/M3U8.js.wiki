@@ -18,12 +18,11 @@ media_w1360442349_1461.ts\n\
 var obj = M3U.parse(m3u8); // -> Object. { VERSION: 3, DURATION: 2, ... }
 var str = M3U.build(obj);  // -> M3U format string. "EXTM3U\n...."
 
-obj.VERSION           // -> 3
-obj.DURATION          // -> 2
-obj.SEQUENCE          // -> 1459
-obj.LINK[0].DURATION  // -> "0.858"
-obj.LINK[0].URL       // -> "media_w1360442349_1459.ts"
+obj.VERSION             // -> 3
+obj.DURATION            // -> 2
+obj.SEQUENCE            // -> 1459
+obj.STREAM[0].DURATION  // -> "0.858"
+obj.STREAM[0].URL       // -> "media_w1360442349_1459.ts"
 ```
 
 [M3U/M3U8 の使われ方についても御覧ください。](https://blogs.akamai.com/jp/2013/02/-1---http-live-streaminghls.html)
-
