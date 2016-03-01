@@ -17,7 +17,7 @@ To invoke more easily, [it can also be placed in global.M3U](https://github.com/
 
 ## M3U.parse
 
-M3U.parse(**str**:M3UFormatString):MasterPlayListObject|IndexPlayListObject|null は、M3U/M3U8 フォーマットの文字列パースし MasterPlayListObject または IndexPlayListObject に変換します。変換に失敗すると null を返します。
+M3U.parse(**m3uString**:M3UFormatString):MasterPlayListObject|IndexPlayListObject|null は、M3U/M3U8 フォーマットの文字列パースし MasterPlayListObject または IndexPlayListObject に変換します。変換に失敗すると null を返します。
 
 M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存在します。
 
@@ -68,14 +68,14 @@ MasterPlayList を M3U.parse() でパースする例です。
 
 ```js
 
-var masterPlayList = '\n\
+var masterPlayListString = '\n\
 #EXTM3U\n\
 #EXT-X-VERSION:3\n\
 #EXT-X-STREAM-INF:BANDWIDTH=710852,CODECS="avc1.66.30,mp4a.40.2",RESOLUTION=432x768\n\
 chunklist_w1076224352.m3u8\n\
 ';
 
-console.dir( M3U.parse(masterPlayList) );
+console.dir( M3U.parse(masterPlayListString) );
 
 > {
 >   MASTER:   true,
@@ -97,7 +97,7 @@ console.dir( M3U.parse(masterPlayList) );
 
 ```js
 
-var indexPlayList = '\n\
+var indexPlayListString = '\n\
 #EXTM3U\n\
 #EXT-X-VERSION:3\n\
 #EXT-X-ALLOW-CACHE:NO\n\
@@ -111,7 +111,7 @@ media_w1360442349_1460.ts\n\
 media_w1360442349_1461.ts\n\
 ';
 
-console.dir( M3U.parse(indexPlayList) );
+console.dir( M3U.parse(indexPlayListString) );
 
 > {
 >   INDEX:      true,
