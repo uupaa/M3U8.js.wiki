@@ -17,20 +17,20 @@ To invoke more easily, [it can also be placed in global.M3U](https://github.com/
 
 ## M3U.parse
 
-M3U.parse(**str**:M3UFormatString):M3UMasterPlayListObject|M3UIndexPlayListObject|null は、M3U/M3U8 フォーマットの文字列パースし M3UMasterPlayListObject または M3UIndexPlayListObject に変換します。変換に失敗すると null を返します。
+M3U.parse(**str**:M3UFormatString):MasterPlayListObject|IndexPlayListObject|null は、M3U/M3U8 フォーマットの文字列パースし MasterPlayListObject または IndexPlayListObject に変換します。変換に失敗すると null を返します。
 
 M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存在します。
 
 - `EXT-X-STREAM-INF` を持つファイルを MasterPlayList と呼びます
     - MasterPlayList には実際に読み込むm3u8ファイルのパス(リダイレクト先)を示す事ができます
-    - MasterPlayList をパースすると M3UMasterPlayListObject が得られます
+    - MasterPlayList をパースすると MasterPlayListObject が得られます
 - `EXT-X-STREAM-INF` を持たないファイルを IndexPlayList と呼びます
     - IndexPlayList の中では、具体的な *.ts ファイルのパスを示します
-    - IndexPlayList をパースすると M3UIndexPlayListObject  が得られます
+    - IndexPlayList をパースすると IndexPlayListObject  が得られます
 
-以下は M3U.parse(MasterPlayList) が返す M3UMasterPlayListObject の詳細です。
+以下は M3U.parse(MasterPlayList) が返す MasterPlayListObject の詳細です。
 
-| M3UMasterPlayListObject            |                               |
+| MasterPlayListObject            |                               |
 |------------------------------------|-------------------------------|
 | **MASTER**:Boolean = true          | MasterPlayList で true になります |
 | **VERSION**:UINT8 = 0              | EXT-X-VERSION の値です                    |
@@ -43,9 +43,9 @@ M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存�
 | **CODECS**:String                  | Codec の指定です 省略される場合があります |
 | **RESOLUTION**:String              | 解像度の指定です 省略される場合があります |
 
-以下は M3U.parse(IndexPlayList) が返す M3UIndexPlayListObject の詳細です。
+以下は M3U.parse(IndexPlayList) が返す IndexPlayListObject の詳細です。
 
-| M3UIndexPlayListObject             |                               |
+| IndexPlayListObject             |                               |
 |------------------------------------|-------------------------------|
 | **INDEX**:Boolean = true           | IndexPlayList で true になります |
 | **VERSION**:UINT8 = 0              | EXT-X-VERSION の値です                    |
@@ -140,7 +140,7 @@ console.dir( M3U.parse(indexPlayList) );
 
 ## M3U.build
 
-M3U.build(**obj**:M3UMasterPlayListObject|M3UIndexPlayListObject):M3UFormatString は、M3U.parse() から得られる **obj** から文字列化した MasterPlayList または IndexPlayList を復元します。
+M3U.build(**obj**:MasterPlayListObject|IndexPlayListObject):M3UFormatString は、M3U.parse() から得られる **obj** から文字列化した MasterPlayList または IndexPlayList を復元します。
 
 ```js
 var file = "#EXTM3U...";
