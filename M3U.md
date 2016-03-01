@@ -17,7 +17,7 @@ To invoke more easily, [it can also be placed in global.M3U](https://github.com/
 
 ## M3U.parse
 
-M3U.parse(**m3uString**:M3UFormatString):MasterPlayListObject|IndexPlayListObject|null は、M3U/M3U8 フォーマットの文字列パースし MasterPlayListObject または IndexPlayListObject に変換します。変換に失敗すると null を返します。
+M3U.parse(**str**:M3UFormatString):MasterPlayListObject|IndexPlayListObject|null は、M3U/M3U8 フォーマットの文字列パースし MasterPlayListObject または IndexPlayListObject に変換します。変換に失敗すると null を返します。
 
 M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存在します。
 
