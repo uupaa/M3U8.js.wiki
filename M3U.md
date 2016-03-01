@@ -91,7 +91,7 @@ console.dir( M3U.parse(masterPlayListString) );
 ```
 
 
-### 例: IndexPlayLst のパース
+### 例: IndexPlayList のパース
 
 以下は、実際に読み込む ts ファイルを格納した IndexPlayList をパースする例です。
 
