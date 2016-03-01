@@ -32,8 +32,8 @@ M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存�
 
 | MasterPlayListObject            |                               |
 |------------------------------------|-------------------------------|
-| **MASTER**:Boolean = true          | MasterPlayList で true になります |
 | **VERSION**:UINT8 = 0              | EXT-X-VERSION の値です                    |
+| **MASTER**:Boolean = true          | MasterPlayList で true になります |
 | **STREAM**:MasterPlayListStreamObjectArray | `[{ URL, CODECS, BANDWIDTH, RESOLUTION }, ...]` の配列です |
 
 | MasterPlayListStreamObject         |                                  |
@@ -47,8 +47,8 @@ M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存�
 
 | IndexPlayListObject             |                               |
 |------------------------------------|-------------------------------|
-| **INDEX**:Boolean = true           | IndexPlayList で true になります |
 | **VERSION**:UINT8 = 0              | EXT-X-VERSION の値です                    |
+| **INDEX**:Boolean = true           | IndexPlayList で true になります |
 | **END**:Boolean = false            | EXT-X-ENDLIST が有れば true になります    |
 | **CACHE**:Boolean = false          | EXT-X-ALLOW-CACHE = "YES" が有れば true になります |
 | **DURATION**:Number = 0            | EXT-X-TARGETDURATION の値です    |
