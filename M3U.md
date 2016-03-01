@@ -17,7 +17,7 @@ To invoke more easily, [it can also be placed in global.M3U](https://github.com/
 
 ## M3U.parse
 
-M3U.parse(**str**:M3UFormatString):M3UMasterObject|M3UIndexObject|null は、M3U/M3U8 フォーマットの文字列を M3UMasterObject または M3UIndexObject に変換します。
+M3U.parse(**str**:M3UFormatString):M3UMasterObject|M3UIndexObject|null は、M3U/M3U8 フォーマットの文字列パースし M3UMasterObject または M3UIndexObject に変換します。変換に失敗すると null を返します。
 
 M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存在します。
 
