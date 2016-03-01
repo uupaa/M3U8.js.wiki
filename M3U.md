@@ -34,7 +34,7 @@ M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存�
 |------------------------------------|-------------------------------|
 | **MASTER**:Boolean = true          | MasterPlayList で true になります |
 | **VERSION**:UINT8 = 0              | EXT-X-VERSION の値です                    |
-| **STREAM**:MasterStreamObjectArray | `[{ URL, CODECS, BANDWIDTH, RESOLUTION }, ...]` の配列です |
+| **STREAM**:MasterPlayListStreamObjectArray | `[{ URL, CODECS, BANDWIDTH, RESOLUTION }, ...]` の配列です |
 
 | MasterPlayListStreamObject         |                                  |
 |------------------------------------|----------------------------------|
@@ -53,7 +53,7 @@ M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存�
 | **CACHE**:Boolean = false          | EXT-X-ALLOW-CACHE = "YES" が有れば true になります |
 | **DURATION**:Number = 0            | EXT-X-TARGETDURATION の値です    |
 | **SEQUENCE**:UINT8 = 0             | EXT-X-MEDIA-SEQUENCE の値です    |
-| **STREAM**:IndexStreamObjectArray  | `[{ URL, DURATION, TITLE }, ...]` の配列です |
+| **STREAM**:IndexPlayListStreamObjectArray  | `[{ URL, DURATION, TITLE }, ...]` の配列です |
 
 | IndexPlayListStreamObject          |                                  |
 |------------------------------------|----------------------------------|
@@ -148,3 +148,4 @@ var file = "#EXTM3U...";
 M3U.build(M3U.parse(file)); // -> "#EXTM3U...";
 
 ```
+
