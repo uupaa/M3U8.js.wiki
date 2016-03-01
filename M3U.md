@@ -140,7 +140,9 @@ console.dir( M3U.parse(indexPlayList) );
 
 ## M3U.build
 
-M3U.build(**obj**:MasterPlayListObject|IndexPlayListObject):M3UFormatString は、M3U.parse() から得られる **obj** から文字列化した MasterPlayList または IndexPlayList を復元します。
+M3U.build(**playList**:MasterPlayListObject|IndexPlayListObject):M3UFormatString は **playList** を文字列に復元します。
+
+M3U.parse() と逆の働きをします。
 
 ```js
 var file = "#EXTM3U...";
