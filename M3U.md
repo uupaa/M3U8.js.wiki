@@ -139,4 +139,4 @@ console.dir( M3U.parse(indexPlayList) );
 
 ## M3U.build
 
-M3U.build(**obj**:M3UMasterObject|M3UIndexObject):M3UFormatString は、**obj** から MasterPlayList または IndexPlayList を復元します。
+M3U.build(**obj**:M3UMasterObject|M3UIndexObject):M3UFormatString は、M3U.parse() から得られる **obj** から MasterPlayList または IndexPlayList を復元します。
