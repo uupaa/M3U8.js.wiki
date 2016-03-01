@@ -66,24 +66,72 @@ M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存�
 MasterPlayList を M3U.parse() でパースする例です。
 
 ```js
-var source = '\n\
+
+var masterPlayList = '\n\
 #EXTM3U\n\
 #EXT-X-VERSION:3\n\
 #EXT-X-STREAM-INF:BANDWIDTH=710852,CODECS="avc1.66.30,mp4a.40.2",RESOLUTION=432x768\n\
 chunklist_w1076224352.m3u8\n\
 ';
 
-console.dir( M3U.parse(source) );
+console.dir( M3U.parse(masterPlayList) );
 
 > {
->   VERSION:  3,
 >   MASTER:   true,
+>   VERSION:  3,
 >   STREAM: [
 >     URL:        "chunklist_w1076224352.m3u8",
 >     BANDWIDTH:  "710852",
 >     CODECS:     "avc1.66.30,mp4a.40.2",
 >     RESOLUTION: "432x768"
 >   ]
+> }
+
+```
+
+
+### 例: IndexPlayLst のパース
+
+以下は、実際に読み込む ts ファイルを格納した IndexPlayList をパースする例です。
+
+```js
+
+var indexPlayList = '\n\
+#EXTM3U\n\
+#EXT-X-VERSION:3\n\
+#EXT-X-ALLOW-CACHE:NO\n\
+#EXT-X-TARGETDURATION:2\n\
+#EXT-X-MEDIA-SEQUENCE:1459\n\
+#EXTINF:0.858,\n\
+media_w1360442349_1459.ts\n\
+#EXTINF:0.886,\n\
+media_w1360442349_1460.ts\n\
+#EXTINF:0.835,\n\
+media_w1360442349_1461.ts\n\
+';
+
+console.dir( M3U.parse(indexPlayList) );
+
+> {
+>   INDEX:      true,
+>   VERSION:    3,
+>   DURATION:   2,
+>   SEQUENCE:   1459,
+>   END:        false,
+>   CACHE:      false,
+>   STREAM: [{
+>     DURATION: "0.858",
+>     URL:      "media_w1360442349_1459.ts",
+>     TITLE:    ""
+>   }, {
+>     DURATION: "0.886",
+>     URL:      "media_w1360442349_1460.ts",
+>     TITLE:    ""
+>   }, {
+>     DURATION: "0.835",
+>     URL:      "media_w1360442349_1461.ts",
+>     TITLE:    ""
+>   }]
 > }
 
 ```
