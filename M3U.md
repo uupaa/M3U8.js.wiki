@@ -45,13 +45,13 @@ M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存�
 
 以下は M3U.parse(IndexPlayList) が返す IndexPlayListObject の詳細です。
 
-| IndexPlayListObject             |                               |
+| IndexPlayListObject               |                               |
 |------------------------------------|-------------------------------|
 | **VERSION**:UINT8 = 0              | EXT-X-VERSION の値です                    |
 | **INDEX**:Boolean = true           | IndexPlayList で true になります |
 | **END**:Boolean = false            | EXT-X-ENDLIST が有れば true になります    |
 | **CACHE**:Boolean = false          | EXT-X-ALLOW-CACHE = "YES" が有れば true になります |
-| **DURATION**:Number = 0            | EXT-X-TARGETDURATION の値です    |
+| **DURATION**:Number = 0.0          | EXT-X-TARGETDURATION の値です    |
 | **SEQUENCE**:UINT8 = 0             | EXT-X-MEDIA-SEQUENCE の値です    |
 | **STREAM**:IndexPlayListStreamObjectArray  | `[{ URL, DURATION, TITLE }, ...]` の配列です |
 
