@@ -1,5 +1,8 @@
 M3U.js は、HSL(HTTP Live Streaming) で使用する M3U/M3U8 形式の文字列を分解し復元する機能を提供します。
 
+
+以下は、IndexFile (tsファイルを格納し次々更新されるファイル)を M3U.parse でパースするコードです。
+
 ```js
 var m3u8 = "\n\
 #EXTM3U\n\
