@@ -1,7 +1,7 @@
-M3U.js は、HSL(HTTP Live Streaming) で使用する M3U/M3U8 形式の文字列を分解し復元する機能を提供します。
+M3U.js は、HSL(HTTP Live Streaming) で使用する M3U/M3U8 フォーマット文字列を分解し復元する機能を提供します。
 
 
-以下は、IndexFile (tsファイルを格納し次々更新されるファイル)を M3U.parse でパースするコードです。
+以下は、IndexPlayList (断片化されたファイル(ts file)を格納したリスト)を M3U.parse でパースする例です。
 
 ```js
 var m3u8 = "\n\
@@ -18,17 +18,19 @@ media_w1360442349_1460.ts\n\
 media_w1360442349_1461.ts\n\
 ";
 
-var indexPlayListObject = M3U.parse(m3u8); // -> { VERSION: 3, DURATION: 2, ... }
-var str = M3U.build(indexPlayListObject);  // -> M3U format string. "EXTM3U\n...."
+var indexPlayListObject = M3U.parse(m3u8); // -> { version: 3, duration: 2, strema: ... }
+
+indexPlayListObject.version     // -> 3
+indexPlayListObject.duration    // -> 2
+indexPlayListObject.sequence    // -> 1459
+
 var stream = indexPlayListObject[0];
 
-indexPlayListObject.VERSION     // -> 3
-indexPlayListObject.DURATION    // -> 2
-indexPlayListObject.SEQUENCE    // -> 1459
-stream.DURATION                 // -> "0.858"
-stream.URL                      // -> "media_w1360442349_1459.ts"
+stream.duration                 // -> "0.858"
+stream.url                      // -> "media_w1360442349_1459.ts"
 
 ```
 
 [M3U/M3U8 の使われ方についても御覧ください。](https://blogs.akamai.com/jp/2013/02/-1---http-live-streaminghls.html)
+
 
