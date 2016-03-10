@@ -2,7 +2,9 @@
 
 [BigBuckBunny_320x180.mp4](https://peach.blender.org/download/) を 以下の ffmpeg コマンドで `stream/a***.ts` と `stream/playlist.m3u8` にセグメント化した際の `stream/playlist.m3u8` の内容です。
 
-`ffmpeg -i BigBuckBunny_320x180.mp4 -vcodec libx264 -movflags faststart -vprofile baseline -level 3.0 -g 150 -b:v 519k -acodec libfdk_aac -b:a 63.4k -ar 44100 -flags +loop-global_header -map 0 -bsf h264_mp4toannexb -f segment -segment_format mpegts -segment_time 5 -segment_list stream/playlist.m3u8 stream/a%03d.ts`
+```
+ffmpeg -i BigBuckBunny_320x180.mp4 -vcodec libx264 -movflags faststart -vprofile baseline -level 3.0 -g 150 -b:v 519k -acodec libfdk_aac -b:a 63.4k -ar 44100 -flags +loop-global_header -map 0 -bsf h264_mp4toannexb -f segment -segment_format mpegts -segment_time 5 -segment_list stream/playlist.m3u8 stream/a%03d.ts
+```
 
 このリストは `#EXT-X-ENDLIST` を含んでおり、これ単体で完結した状態(Fixed)の IndexPlayList です。
 
