@@ -1,3 +1,16 @@
+## TypicalIndexPlayList
+
+```
+#EXT-X-MEDIA-SEQUENCE:370
+#EXTINF:1.052,
+media_w1457153622_370.ts
+#EXTINF:1.272,
+media_w1457153622_371.ts
+#EXTINF:1.114,
+media_w1457153622_372.ts
+```
+
+
 ## FixedIndexPlayList
 
 [BigBuckBunny_320x180.mp4](https://peach.blender.org/download/) を 以下の ffmpeg コマンドで `stream/a***.ts` と `stream/playlist.m3u8` にセグメント化した際の `stream/playlist.m3u8` の内容です。
