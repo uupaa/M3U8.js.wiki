@@ -1,5 +1,7 @@
 ## TypicalIndexPlayList
 
+よくありがち(typical)な IndexPlayList のサンプルコードです。
+
 ```
 #EXT-X-MEDIA-SEQUENCE:370
 #EXTINF:1.052,
