@@ -7,7 +7,7 @@ AVC(H.264) のコーデックは、`avc1.99.99` のように 10進数で表記�
 10進表記されている場合は profile_idc と level_idc のみで `avc1.66.30` のように表現されており、
 16進表記されている場合は profile_idc 〜 level_idc の 3byte を使い `avc1.42c01e` のように表現されています。
 
-以下は、 AVC(H.264) Profile と Level を定義している AccessUnit SPS の構造体のコードです。
+以下は、 AVC(H.264) Profile と Level のデコード方法を定義している AccessUnit SPS のビットフィールドです。
 
 ```js
 function seq_parameter_set_data() {
