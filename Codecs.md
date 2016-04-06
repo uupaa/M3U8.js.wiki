@@ -10,7 +10,7 @@ AVC(H.264) のコーデックは、`avc1.99.99` のように 10進数で表記�
 以下は、 AVC(H.264) Profile と Level のデコード方法を定義している AccessUnit SPS のビットフィールドです。
 
 ```js
-function seq_parameter_set_data() {
+seq_parameter_set_data() {
     profile_idc           // UINT8 Baseline profile = 66 (0x42)
     constraint_set0_flag  // UINT1 Baseline profile = 1
     constraint_set1_flag  // UINT1 Baseline profile = 1
