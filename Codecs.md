@@ -1,4 +1,5 @@
-- AVC Baseline profile Lv3.0, AAC
+
+- AVC Baseline profile Lv3.0, AAC 
     - `#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=xxxx,CODECS="mp4a.40.5, avc1.42c01e" index.m3u8`
 - AAC-LC
     - `mp4a.40.2`
@@ -19,3 +20,6 @@
     - `avc1.4d401f`
 - AVC High profile Lv4.1
     - `avc1.640029`
+
+
+
