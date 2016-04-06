@@ -37,7 +37,7 @@ video.canPlayType('video/mp4; codecs="avc1.4D401E, mp4a.40.2"'); // -> "" or "ma
 iPhone が対応している Audio/Video Codec は、iPhone の仕様ページ([例: iPhone 6s](http://www.apple.com/jp/iphone-6s/specs/))に記載されています。
 
 > - オーディオ再生
->     - 対応するオーディオフォーマット：AAC（8〜320Kbps）、保護されたAAC（iTunes Storeから購入したコンテンツ）、HE-AAC、MP3（8〜320Kbps）、MP3 VBR、Audible（フォーマット2、3、4、Audible Enhanced Audio、AAX、AAX+）、Apple Lossless、AIFF、WAV
+>     - 対応するオーディオフォーマット：**AAC（8〜320Kbps）**、保護されたAAC（iTunes Storeから購入したコンテンツ）、**HE-AAC**、MP3（8〜320Kbps）、MP3 VBR、Audible（フォーマット2、3、4、Audible Enhanced Audio、AAX、AAX+）、Apple Lossless、AIFF、WAV
 >
 > - TVとビデオ
 >     - Apple TV（第2世代以降）へのAirPlayミラーリング、写真、音声、ビデオ出力
@@ -46,7 +46,7 @@ iPhone が対応している Audio/Video Codec は、iPhone の仕様ページ([
 > - 対応するビデオフォーマット：
 >     - **H.264ビデオ**：
 >         - 最大4K、毎秒30フレーム、ハイプロファイルレベル4.2（最大160KbpsのAAC-LCオーディオ）、48kHz、.m4v、.mp4、.movファイルフォーマットのステレオオーディオ
->     - **MPEG-4ビデオ**:
+>     - MPEG-4ビデオ:
 >         - 最大2.5Mbps、640 x 480ピクセル、毎秒30フレーム、シンプルプロファイル（1チャンネルあたり最大160KbpsのAAC-LCオーディオ）、48kHz、.m4v、.mp4、.movファイルフォーマットのステレオオーディオ
 >     - Motion JPEG（M-JPEG)：
 >         - 最大35Mbps、1,280 x 720ピクセル、毎秒30フレーム、ulawオーディオ、.aviファイルフォーマットのPCMステレオオーディオ
