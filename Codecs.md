@@ -23,41 +23,51 @@ function seq_parameter_set_data() {
 }
 ```
 
-## Typical Codec List
+## canPlayType
 
-MasterPlayList にはコーデック毎に複数のストリームが提示される場合があります。
+HTML の Audio や Video 要素には、 `video.canPlayType(type:String):String` といったメソッドがあり、これを利用すると再生可能なコーデックかどうかを判断することができます。戻り値が "maybe" か "probably" なら再生が(恐らく)可能です。
+
+```js
+// AVC Main profile Lv3.0 + AAC-LC がデコードできるか確認します
+video.canPlayType('video/mp4; codecs="avc1.4D401E, mp4a.40.2"'); // -> "" or "maybe" or "probably"
+```
+
+## Select Codec
+
+MasterPlayList には複数のストリームが提示される場合があります。
+
+これらをよく見ると、BANDWIDTH(bitrate)の違いの他にも、コーデックが異なっている事に気がつくでしょう。
 
 ```
+#EXTM3U
 #EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=232370,CODECS="mp4a.40.2, avc1.4d4015" index1.m3u8
 #EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=649879,CODECS="mp4a.40.2, avc1.42c01e" index2.m3u8
 ```
 
-この MasterPlayList は以下の情報を提示しています。BANDWIDTH(Bitrate)情報以外にも、自分がデコード可能なストリームを選択する必要があります。
+この MasterPlayList は、以下の情報を提示しています。自分がデコード可能かつ適切なビットレートのストリームを選択する必要があります。
 
 - index1.m3u8 は Bitrate が 232370 で、 Main profile Lv 2.1, AAC-LC
 - index2.m3u8 は Bitrate が 649879 で、 Baseline profile Lv3.0、 AAC-LC
 
+## Video/Audio Codec
 
-### Video Codec
+以下は多用されるコーデック文字列です
 
 - AVC Baseline profile Lv1.3
-    - `avc1.66.13`  (Decimal 表記)
-    - `avc1.42c00d` (Hex 表記)
+    - `avc1.66.13`  (10進)
+    - `avc1.42c00d` (16進)
 - AVC Baseline profile Lv3.0
-    - `avc1.66.30`  (Decimal 表記)
-    - `avc1.42c01e` (Hex 表記)
+    - `avc1.66.30`  (10進)
+    - `avc1.42c01e` (16進)
 - AVC Baseline profile Lv3.1
-    - `avc1.42c01f` (Hex 表記)
+    - `avc1.42c01f` (16進)
 - AVC Main profile Lv3.0
-    - `avc1.77.30`  (Decimal 表記)
-    - `avc1.4d401e` (Hex 表記)
+    - `avc1.77.30`  (10進)
+    - `avc1.4d401e` (16進)
 - AVC Main profile Lv3.1
-    - `avc1.4d401f` (Hex 表記)
+    - `avc1.4d401f` (16進)
 - AVC High profile Lv4.1
-    - `avc1.640029` (Hex 表記)
-
-# Audio Codec
-
+    - `avc1.640029` (16進)
 - AAC-LC
     - `mp4a.40.2`
 - AAC-HC
