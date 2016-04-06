@@ -1,25 +1,64 @@
+このエントリでは m3u/m3u8 playlist に現れるコーデックについて説明します。
 
-- AVC Baseline profile Lv3.0, AAC 
-    - `#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=xxxx,CODECS="mp4a.40.5, avc1.42c01e" index.m3u8`
+## Codec の10進/16進表記について
+
+AVC(H.264) のコーデックは、`avc1.99.99` のように 10進数で表記されたり、 `avc1.abcdef` のように 16進数で表記されたりしますが、実はこれらは同じものです。
+
+10進表記されている場合は profile_idc と level_idc のみで `avc1.66.30` のように表現されており、
+16進表記されている場合は profile_idc 〜 level_idc の 3byte を使い `avc1.42c01e` のように表現されています。
+
+以下は、 AVC(H.264) Profile と Level を定義している AccessUnit SPS の構造体のコードです。
+
+```js
+function seq_parameter_set_data() {
+    profile_idc           // UINT8 Baseline profile = 66 (0x42)
+    constraint_set0_flag  // UINT1 Baseline profile = 1
+    constraint_set1_flag  // UINT1 Baseline profile = 1
+    constraint_set2_flag  // UINT1 Baseline profile = 0
+    constraint_set3_flag  // UINT1 Baseline profile = 0
+    constraint_set4_flag  // UINT1 Baseline profile = 0
+    constraint_set5_flag  // UINT1 Baseline profile = 0
+    reserved_zero_2bits   // UINT2 every `00`
+    level_idc             // UINT8 Level 3.0 = 30 (0x1e)
+}
+```
+
+## Typical Codec List
+
+MasterPlayList にはコーデック毎に複数のストリームが提示される場合があります。
+
+```
+#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=232370,CODECS="mp4a.40.2, avc1.4d4015" index1.m3u8
+#EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=649879,CODECS="mp4a.40.2, avc1.42c01e" index2.m3u8
+```
+
+この MasterPlayList は以下の情報を提示しています。BANDWIDTH(Bitrate)情報以外にも、自分がデコード可能なストリームを選択する必要があります。
+
+- index1.m3u8 は Bitrate が 232370 で、 Main profile Lv 2.1, AAC-LC
+- index2.m3u8 は Bitrate が 649879 で、 Baseline profile Lv3.0、 AAC-LC
+
+
+### Video Codec
+
+- AVC Baseline profile Lv1.3
+    - `avc1.66.13`  (Decimal 表記)
+    - `avc1.42c00d` (Hex 表記)
+- AVC Baseline profile Lv3.0
+    - `avc1.66.30`  (Decimal 表記)
+    - `avc1.42c01e` (Hex 表記)
+- AVC Baseline profile Lv3.1
+    - `avc1.42c01f` (Hex 表記)
+- AVC Main profile Lv3.0
+    - `avc1.77.30`  (Decimal 表記)
+    - `avc1.4d401e` (Hex 表記)
+- AVC Main profile Lv3.1
+    - `avc1.4d401f` (Hex 表記)
+- AVC High profile Lv4.1
+    - `avc1.640029` (Hex 表記)
+
+# Audio Codec
+
 - AAC-LC
     - `mp4a.40.2`
 - AAC-HC
     - `mp4a.40.5`
-- AVC Baseline profile Lv1.3
-    - `avc1.66.13`
-    - `avc1.42c00d`
-- AVC Baseline profile Lv3.0
-    - `avc1.42c01e`
-    - `avc1.66.30`
-- AVC Baseline profile Lv3.1
-    - `avc1.42c01f`
-- AVC Main profile Lv3.0
-    - `avc1.77.30`
-    - `avc1.4d401e`
-- AVC Main profile Lv3.1
-    - `avc1.4d401f`
-- AVC High profile Lv4.1
-    - `avc1.640029`
-
-
-
