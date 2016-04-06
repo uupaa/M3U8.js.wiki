@@ -25,7 +25,9 @@ function seq_parameter_set_data() {
 
 ## canPlayType
 
-HTML の Audio や Video 要素には、 `video.canPlayType(type:String):String` といったメソッドがあり、これを利用すると再生可能なコーデックかどうかを判断することができます。戻り値が "maybe" か "probably" なら再生が(恐らく)可能です。
+HTML の Audio や Video 要素には、 `video.canPlayType(type:String):String` といったメソッドがあり、これを利用すると再生可能なコーデックかどうかを判断することができます。
+
+戻り値が "maybe" なら再生が(恐らく)可能です。 "probably" であれば確実に再生が可能です 
 
 ```js
 // AVC Main profile Lv3.0 + AAC-LC がデコードできるか確認します
