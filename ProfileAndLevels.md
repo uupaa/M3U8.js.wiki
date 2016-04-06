@@ -2,7 +2,7 @@
 
 ## Device support
 
-| Lv  | PS3      | iPhone 5s/6/6s/SE | iPhone 5, iPad 2/3 | iPhone 4s | iPhone 4 | iPhone 3GS |
+| Lv  | PS3      | iPhone <br>5s/6/6s/SE | iPhone 5,<br> iPad 2/3 | iPhone 4s | iPhone 4 | iPhone 3GS |
 |-----|----------|-------------------|--------------------|-----------|----------|------------|
 | 1.2 |          |                   |                    |           |          |            |
 | 1.3 |          |                   |                    |           |          |            |
