@@ -1,25 +1,25 @@
 
 ## Namespace
 
-M3U.js is located in global.WebModule.M3U.
+M3U8.js is located in global.WebModule.M3U8.
 To invoke more easily, [it can also be placed in global.M3U](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global).
 
-> M3U.js の名前空間は global.WebModule.M3U です。
-> より手軽に呼び出せるように、[global.M3U に配置することも可能です](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)。
+> M3U8.js の名前空間は global.WebModule.M3U8 です。
+> より手軽に呼び出せるように、[global.M3U8 に配置することも可能です](https://github.com/uupaa/WebModule/wiki/WebModule.js#publish-to-global)。
 
 
 
 ## API
 
-- [M3U.parse](#m3uparse) - convert M3U formated string to M3U Object.
-- [M3U.build](#m3ubuild) - convert M3U Object to M3U formated string.
+- [M3U8.parse](#m3u8parse) - convert M3U8 formated string to M3U8 Object.
+- [M3U8.build](#m3u8build) - convert M3U8 Object to M3U8 formated string.
 
 
-## M3U.parse
+## M3U8.parse
 
-M3U.parse(**str**:M3UFormatString):MasterPlayListObject|IndexPlayListObject|null は、M3U/M3U8 フォーマット文字列をパースし MasterPlayListObject または IndexPlayListObject に変換します。変換に失敗すると null を返します。
+M3U8.parse(**str**:M3U8FormatString):MasterPlayListObject|IndexPlayListObject|null は、M3U8 フォーマット文字列をパースし MasterPlayListObject または IndexPlayListObject に変換します。変換に失敗すると null を返します。
 
-M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存在します。
+M3U8 ファイルには役割が異なる2種類のフォーマットが存在します。
 
 - `EXT-X-STREAM-INF` を持つファイルを MasterPlayList と呼びます
     - MasterPlayList をパースすると MasterPlayListObject が得られます
@@ -31,7 +31,7 @@ M3U/M3U8 ファイルには役割が異なる2種類のフォーマットが存�
 
 ### MasterPlayListObject
 
-M3U.parse(MasterPlayList) は MasterPlayListObject を返します。
+M3U8.parse(MasterPlayList) は MasterPlayListObject を返します。
 
 | MasterPlayListObject               | resource                            |
 |------------------------------------|-------------------------------------|
@@ -50,7 +50,7 @@ M3U.parse(MasterPlayList) は MasterPlayListObject を返します。
 
 ### IndexPlayListObject
 
-M3U.parse(IndexPlayList) は IndexPlayListObject を返します。
+M3U8.parse(IndexPlayList) は IndexPlayListObject を返します。
 
 | IndexPlayListObject                |                               |
 |------------------------------------|-------------------------------|
@@ -73,7 +73,7 @@ M3U.parse(IndexPlayList) は IndexPlayListObject を返します。
 
 ### 例: MasterPlayList のパース
 
-MasterPlayList を M3U.parse() でパースする例です。
+MasterPlayList を M3U8.parse() でパースする例です。
 
 ```js
 
@@ -84,7 +84,7 @@ var masterPlayListString = '\n\
 chunklist_w1076224352.m3u8\n\
 ';
 
-console.dir( M3U.parse(masterPlayListString) );
+console.dir( M3U8.parse(masterPlayListString) );
 
 > {
 >   isMaster:     true,
@@ -120,7 +120,7 @@ media_w1360442349_1460.ts\n\
 media_w1360442349_1461.ts\n\
 ';
 
-console.dir( M3U.parse(indexPlayListString) );
+console.dir( M3U8.parse(indexPlayListString) );
 
 > {
 >   index:      true,
@@ -147,15 +147,15 @@ console.dir( M3U.parse(indexPlayListString) );
 ```
 
 
-## M3U.build
+## M3U8.build
 
-M3U.build(**playList**:MasterPlayListObject|IndexPlayListObject):M3UFormatString は **playList** を文字列に復元します。
+M3U8.build(**playList**:MasterPlayListObject|IndexPlayListObject):M3U8FormatString は **playList** を文字列に復元します。
 
-M3U.parse() と逆の働きをします。
+M3U8.parse() と逆の働きをします。
 
 ```js
 var file = "#EXTM3U...";
 
-M3U.build(M3U.parse(file)); // -> "#EXTM3U...";
+M3U8.build( M3U8.parse(file) ); // -> "#EXTM3U...";
 
 ```
