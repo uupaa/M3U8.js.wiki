@@ -47,6 +47,13 @@ M3U8.parse(MasterPlayList) は MasterPlayListObject を返します。
 | **bandwidth**:String               | 帯域                          |
 | **codecs**:String                  | Video Codec                   |
 | **resolution**:String              | 解像度                        |
+| **video**:Object                   | `{ codec, profile, level }`  |
+| **video.codec**:String             | "AVC" または ""               |
+| **video.profile**:String           | "Base", "Main", "High" または "" |
+| **video.level**:String             | "1.3" 〜 "5.1" または "" |
+| **audio**:Object                   | `{ codec, profile }`  |
+| **audio.codec**:String             | "AAC", "MP3" または ""       |
+| **audio.profile**:String           | "AAC-LC", "HE-AAC" または "" |
 
 ### IndexPlayListObject
 
@@ -152,6 +159,8 @@ console.dir( M3U8.parse(indexPlayListString) );
 M3U8.build(**playList**:MasterPlayListObject|IndexPlayListObject):M3U8FormatString は **playList** を文字列に復元します。
 
 M3U8.parse() と逆の働きをします。
+
+- 復元時の情報として MasterPlayListStreamObject.video と audio は参照しません
 
 ```js
 var file = "#EXTM3U...";
