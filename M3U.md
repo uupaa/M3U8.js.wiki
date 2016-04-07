@@ -162,7 +162,7 @@ M3U8.build(**playList**:MasterPlayListObject|IndexPlayListObject):M3U8FormatStri
 
 M3U8.parse() と逆の働きをします。
 
-- 復元時の情報として MasterPlayListStreamObject.video と audio は参照しません
+- 復元時は MasterPlayListStreamObject の string, video, audio の情報を参照しません(無視します)
 
 ```js
 var file = "#EXTM3U...";
