@@ -99,7 +99,7 @@ console.dir( M3U8.parse(masterPlayListString) );
 >   version:      3,
 >   stream: [{
 >     url:        "chunklist_w1076224352.m3u8",
->     string:     "#EXT-X-STREAM-INF:BANDWIDTH=710852,CODECS="avc1.66.30,mp4a.40.2",RESOLUTION=432x768",
+>     string:     '#EXT-X-STREAM-INF:BANDWIDTH=710852,CODECS="avc1.66.30,mp4a.40.2",RESOLUTION=432x768',
 >     bandwidth:  "710852",
 >     codecs:     "avc1.66.30,mp4a.40.2",
 >     resolution: "432x768"
