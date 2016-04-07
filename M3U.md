@@ -44,7 +44,7 @@ M3U8.parse(MasterPlayList) は MasterPlayListObject を返します。
 | MasterPlayListStreamObject         |                               |
 |------------------------------------|-------------------------------|
 | **url**:String                     | m3u8 ファイルパス               |
-| **string**:String                  | `#EXT-X-STREAM-INF:PROGRAM-ID=1,...` |
+| **info**:String                    | `PROGRAM-ID=1,...`            |
 | **bandwidth**:String               | 帯域                          |
 | **codecs**:String                  | Video Codec                   |
 | **resolution**:String              | 解像度                        |
@@ -99,7 +99,7 @@ console.dir( M3U8.parse(masterPlayListString) );
 >   version:      3,
 >   stream: [{
 >     url:        "chunklist_w1076224352.m3u8",
->     string:     '#EXT-X-STREAM-INF:BANDWIDTH=710852,CODECS="avc1.66.30,mp4a.40.2",RESOLUTION=432x768',
+>     info:       'BANDWIDTH=710852,CODECS="avc1.66.30,mp4a.40.2",RESOLUTION=432x768',
 >     bandwidth:  "710852",
 >     codecs:     "avc1.66.30,mp4a.40.2",
 >     resolution: "432x768"
