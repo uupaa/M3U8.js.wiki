@@ -15,7 +15,7 @@
 | PS Vita           | 2.0 - 4.0 | 2.0 - 4.0 | 2.0 - 4.0 |
 | PSP               | 2.0 - 3.0 |           |           |
 
-## Profiles
+## AVC Profiles
 
 ```js
 var PROFILES = {
