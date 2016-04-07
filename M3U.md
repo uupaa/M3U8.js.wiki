@@ -44,7 +44,7 @@ M3U8.parse(MasterPlayList) は MasterPlayListObject を返します。
 | MasterPlayListStreamObject         |                               |
 |------------------------------------|-------------------------------|
 | **url**:String                     | m3u8 ファイルパス               |
-| **info**:String                    | `PROGRAM-ID=1,...`            |
+| **info**:String                    | `BANDWIDTH=710852,CODECS=...` |
 | **bandwidth**:String               | 帯域                          |
 | **codecs**:String                  | Video Codec                   |
 | **resolution**:String              | 解像度                        |
