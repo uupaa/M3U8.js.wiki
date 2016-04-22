@@ -35,8 +35,8 @@ M3U8.parse(MasterPlayList) は MasterPlayListObject を返します。
 
 | MasterPlayListObject               | resource                            |
 |------------------------------------|-------------------------------------|
+| **type**:String                    | "MASTER"                            |
 | **version**:UINT8 = 0              | EXT-X-VERSION の値                  |
-| **isMaster**:Boolean = true        | MasterPlayList なら true            |
 | **stream**:Array                   | `[MasterPlayListStreamObject, ...]` |
 
 ### MasterPlayListStreamObject
@@ -62,8 +62,8 @@ M3U8.parse(IndexPlayList) は IndexPlayListObject を返します。
 
 | IndexPlayListObject                |                               |
 |------------------------------------|-------------------------------|
+| **type**:String                    | "INDEX"                       |
 | **version**:UINT8 = 0              | EXT-X-VERSION の値            |
-| **isIndex**:Boolean = true         | IndexPlayList なら true       |
 | **end**:Boolean = false            | EXT-X-ENDLIST が有れば true   |
 | **cache**:Boolean = false          | EXT-X-ALLOW-CACHE = "YES" が有れば true |
 | **duration**:Number = 0.0          | EXT-X-TARGETDURATION の値     |
@@ -95,7 +95,7 @@ chunklist_w1076224352.m3u8\n\
 console.dir( M3U8.parse(masterPlayListString) );
 
 > {
->   isMaster:     true,
+>   type:         "MASTER",
 >   version:      3,
 >   stream: [{
 >     url:        "chunklist_w1076224352.m3u8",
@@ -132,7 +132,7 @@ media_w1360442349_1461.ts\n\
 console.dir( M3U8.parse(indexPlayListString) );
 
 > {
->   index:      true,
+>   type:       "INDEX",
 >   version:    3,
 >   duration:   2,
 >   sequence:   1459,
