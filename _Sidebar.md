@@ -2,6 +2,6 @@
 
 - [API Spec](./M3U)
 - [Examples](./Examples)
-    - [FixedIndexPlayList](./Examples#fixedindexplaylist)
+    - [FixedIndexPlaylist](./Examples#fixedindexplaylist)
 - [Codecs](./Codecs)
 - [Profile and Levels](./ProfileAndLevels)
