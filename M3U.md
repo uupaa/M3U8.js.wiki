@@ -17,31 +17,31 @@ To invoke more easily, [it can also be placed in global.M3U](https://github.com/
 
 ## M3U8.parse
 
-M3U8.parse(**str**:M3U8FormatString):MasterPlayListObject|IndexPlayListObject|null は、M3U8 フォーマット文字列をパースし MasterPlayListObject または IndexPlayListObject に変換します。変換に失敗すると null を返します。
+M3U8.parse(**str**:M3U8FormatString):MasterPlaylistObject|IndexPlaylistObject|null は、M3U8 フォーマット文字列をパースし MasterPlaylistObject または IndexPlaylistObject に変換します。変換に失敗すると null を返します。
 
 M3U8 ファイルには役割が異なる2種類のフォーマットが存在します。
 
-- `EXT-X-STREAM-INF` を持つファイルを MasterPlayList と呼びます
-    - MasterPlayList をパースすると MasterPlayListObject が得られます
-    - MasterPlayList は IndexPlayList の URL のリストです
+- `EXT-X-STREAM-INF` を持つファイルを MasterPlaylist と呼びます
+    - MasterPlaylist をパースすると MasterPlaylistObject が得られます
+    - MasterPlaylist は IndexPlaylist の URL のリストです
 
-- `EXT-X-STREAM-INF` を持たないファイルを IndexPlayList と呼びます
-    - IndexPlayList をパースすると IndexPlayListObject  が得られます
-    - IndexPlayList は ts ファイルのリストです
+- `EXT-X-STREAM-INF` を持たないファイルを IndexPlaylist と呼びます
+    - IndexPlaylist をパースすると IndexPlaylistObject  が得られます
+    - IndexPlaylist は ts ファイルのリストです
 
-### MasterPlayListObject
+### MasterPlaylistObject
 
-M3U8.parse(MasterPlayList) は MasterPlayListObject を返します。
+M3U8.parse(MasterPlaylist) は MasterPlaylistObject を返します。
 
-| MasterPlayListObject               | resource                            |
+| MasterPlaylistObject               | resource                            |
 |------------------------------------|-------------------------------------|
 | **type**:String                    | "MASTER"                            |
 | **version**:UINT8 = 0              | EXT-X-VERSION の値                  |
-| **stream**:Array                   | `[MasterPlayListStreamObject, ...]` |
+| **stream**:Array                   | `[MasterPlaylistStreamObject, ...]` |
 
-### MasterPlayListStreamObject
+### MasterPlaylistStreamObject
 
-| MasterPlayListStreamObject         |                               |
+| MasterPlaylistStreamObject         |                               |
 |------------------------------------|-------------------------------|
 | **url**:String                     | m3u8 ファイルパス               |
 | **info**:String                    | `BANDWIDTH=710852,CODECS=...` |
@@ -56,11 +56,11 @@ M3U8.parse(MasterPlayList) は MasterPlayListObject を返します。
 | **audio.codec**:String             | "AAC", "MP3" または ""       |
 | **audio.profile**:String           | "AAC-LC", "HE-AAC" または "" |
 
-### IndexPlayListObject
+### IndexPlaylistObject
 
-M3U8.parse(IndexPlayList) は IndexPlayListObject を返します。
+M3U8.parse(IndexPlaylist) は IndexPlaylistObject を返します。
 
-| IndexPlayListObject                |                               |
+| IndexPlaylistObject                |                               |
 |------------------------------------|-------------------------------|
 | **type**:String                    | "INDEX"                       |
 | **version**:UINT8 = 0              | EXT-X-VERSION の値            |
@@ -68,31 +68,31 @@ M3U8.parse(IndexPlayList) は IndexPlayListObject を返します。
 | **cache**:Boolean = false          | EXT-X-ALLOW-CACHE = "YES" が有れば true |
 | **duration**:Number = 0.0          | EXT-X-TARGETDURATION の値     |
 | **sequence**:UINT8 = 0             | EXT-X-MEDIA-SEQUENCE の値     |
-| **stream**:Array                   | `[IndexPlayListStreamObject, ...]` |
+| **stream**:Array                   | `[IndexPlaylistStreamObject, ...]` |
 
-### IndexPlayListStreamObject
+### IndexPlaylistStreamObject
 
-| IndexPlayListStreamObject          |                              |
+| IndexPlaylistStreamObject          |                              |
 |------------------------------------|------------------------------|
 | **url**:String                     | m3u8 ファイルパス            |
 | **duration**:String                | 長さ                         |
 | **title**:String                   | タイトル/曲目                |
 
 
-### 例: MasterPlayList のパース
+### 例: MasterPlaylist のパース
 
-MasterPlayList を M3U8.parse() でパースする例です。
+MasterPlaylist を M3U8.parse() でパースする例です。
 
 ```js
 
-var masterPlayListString = '\n\
+var masterPlaylistString = '\n\
 #EXTM3U\n\
 #EXT-X-VERSION:3\n\
 #EXT-X-STREAM-INF:BANDWIDTH=710852,CODECS="avc1.66.30,mp4a.40.2",RESOLUTION=432x768\n\
 chunklist_w1076224352.m3u8\n\
 ';
 
-console.dir( M3U8.parse(masterPlayListString) );
+console.dir( M3U8.parse(masterPlaylistString) );
 
 > {
 >   type:         "MASTER",
@@ -109,13 +109,13 @@ console.dir( M3U8.parse(masterPlayListString) );
 ```
 
 
-### 例: IndexPlayList のパース
+### 例: IndexPlaylist のパース
 
-以下は、実際に読み込む ts ファイルを格納した IndexPlayList をパースする例です。
+以下は、実際に読み込む ts ファイルを格納した IndexPlaylist をパースする例です。
 
 ```js
 
-var indexPlayListString = '\n\
+var indexPlaylistString = '\n\
 #EXTM3U\n\
 #EXT-X-VERSION:3\n\
 #EXT-X-ALLOW-CACHE:NO\n\
@@ -129,7 +129,7 @@ media_w1360442349_1460.ts\n\
 media_w1360442349_1461.ts\n\
 ';
 
-console.dir( M3U8.parse(indexPlayListString) );
+console.dir( M3U8.parse(indexPlaylistString) );
 
 > {
 >   type:       "INDEX",
@@ -158,11 +158,11 @@ console.dir( M3U8.parse(indexPlayListString) );
 
 ## M3U8.build
 
-M3U8.build(**playList**:MasterPlayListObject|IndexPlayListObject):M3U8FormatString は **playList** を文字列に復元します。
+M3U8.build(**playList**:MasterPlaylistObject|IndexPlaylistObject):M3U8FormatString は **playList** を文字列に復元します。
 
 M3U8.parse() と逆の働きをします。
 
-- 復元時は MasterPlayListStreamObject の string, video, audio の情報を参照しません(無視します)
+- 復元時は MasterPlaylistStreamObject の string, video, audio の情報を参照しません(無視します)
 
 ```js
 var file = "#EXTM3U...";
