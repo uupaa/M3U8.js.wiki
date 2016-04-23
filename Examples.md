@@ -1,6 +1,12 @@
-## TypicalIndexPlayList
+## TypicalIndexPlaylist
 
-よくありがちな(typicalな) IndexPlayList のサンプルコードです。
+よく見かける IndexPlaylist の例です。
+
+このリストから以下の情報が分かります。
+
+- `#EXTINF` が3つあります
+- `#EXT-X-MEDIA-SEQUENCE:370` から 370番目のファイルが格納されている事を示しています
+- `#EXTINF:1.052, media_w1457153622_370.ts` から 約1.052秒のファイルを格納した *370.ts ファイルがある事を示しています
 
 ```
 #EXT-X-MEDIA-SEQUENCE:370
@@ -13,7 +19,7 @@ media_w1457153622_372.ts
 ```
 
 
-## FixedIndexPlayList
+## FixedIndexPlaylist
 
 [BigBuckBunny_320x180.mp4](https://peach.blender.org/download/) を 以下の ffmpeg コマンドで `stream/a***.ts` と `stream/playlist.m3u8` にセグメント化した際の `stream/playlist.m3u8` の内容です。
 
@@ -21,7 +27,7 @@ media_w1457153622_372.ts
 ffmpeg -i BigBuckBunny_320x180.mp4 -vcodec libx264 -movflags faststart -vprofile baseline -level 3.0 -g 150 -b:v 519k -acodec libfdk_aac -b:a 63.4k -ar 44100 -flags +loop-global_header -map 0 -bsf h264_mp4toannexb -f segment -segment_format mpegts -segment_time 5 -segment_list stream/playlist.m3u8 stream/a%03d.ts
 ```
 
-このリストは `#EXT-X-ENDLIST` を含んでおり、これ単体で完結した状態(Fixed)の IndexPlayList です。
+このリストは `#EXT-X-ENDLIST` を含んでおり、これ単体で完結した状態(Fixed)の IndexPlaylist です。
 
 ```
 #EXTM3U
