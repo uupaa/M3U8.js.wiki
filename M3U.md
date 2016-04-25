@@ -67,7 +67,7 @@ M3U8.parse(IndexPlaylist) は IndexPlaylistObject を返します。
 | **end**:Boolean = false            | EXT-X-ENDLIST が有れば true   |
 | **cache**:Boolean = false          | EXT-X-ALLOW-CACHE = "YES" が有れば true |
 | **duration**:Number = 0.0          | EXT-X-TARGETDURATION の値     |
-| **sequence**:UINT8 = 0             | EXT-X-MEDIA-SEQUENCE の値     |
+| **sequence**:UINT32 = 0             | EXT-X-MEDIA-SEQUENCE の値     |
 | **stream**:Array                   | `[IndexPlaylistStreamObject, ...]` |
 
 ### IndexPlaylistStreamObject
