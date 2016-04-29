@@ -26,6 +26,7 @@ indexPlaylistObject.sequence    // -> 1459
 
 var stream = indexPlaylistObject[0];
 
+stream.index                    // -> 1459
 stream.duration                 // -> "0.858"
 stream.url                      // -> "media_w1360442349_1459.ts"
 
