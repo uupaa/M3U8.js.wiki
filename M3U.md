@@ -74,6 +74,7 @@ M3U8.parse(IndexPlaylist) は IndexPlaylistObject を返します。
 
 | IndexPlaylistStreamObject          |                              |
 |------------------------------------|------------------------------|
+| **index**:UINT32                   | IndexPlaylistObject.sequence + data index |
 | **url**:String                     | m3u8 ファイルパス            |
 | **duration**:String                | 長さ                         |
 | **title**:String                   | タイトル/曲目                |
@@ -111,7 +112,9 @@ console.dir( M3U8.parse(masterPlaylistString) );
 
 ### 例: IndexPlaylist のパース
 
-以下は、実際に読み込む ts ファイルを格納した IndexPlaylist をパースする例です。
+以下は ts ファイルを格納している IndexPlaylist をパースする例です。
+
+sequence が 1000 なら、`indexPlaylist.stream[0].index` は 1000 になり、`indexPlaylist.stream[1].index` は 1001 になります。
 
 ```js
 
@@ -120,13 +123,13 @@ var indexPlaylistString = '\n\
 #EXT-X-VERSION:3\n\
 #EXT-X-ALLOW-CACHE:NO\n\
 #EXT-X-TARGETDURATION:2\n\
-#EXT-X-MEDIA-SEQUENCE:1459\n\
+#EXT-X-MEDIA-SEQUENCE:1000\n\
 #EXTINF:0.858,\n\
-media_w1360442349_1459.ts\n\
+media_w1360442349_1000.ts\n\
 #EXTINF:0.886,\n\
-media_w1360442349_1460.ts\n\
+media_w1360442349_1001.ts\n\
 #EXTINF:0.835,\n\
-media_w1360442349_1461.ts\n\
+media_w1360442349_1002.ts\n\
 ';
 
 console.dir( M3U8.parse(indexPlaylistString) );
@@ -135,20 +138,23 @@ console.dir( M3U8.parse(indexPlaylistString) );
 >   type:       "INDEX",
 >   version:    3,
 >   duration:   2,
->   sequence:   1459,
+>   sequence:   1000,
 >   end:        false,
 >   cache:      false,
 >   stream: [{
+>     index:    1000,
 >     duration: "0.858",
->     url:      "media_w1360442349_1459.ts",
+>     url:      "media_w1360442349_1000.ts",
 >     title:    ""
 >   }, {
+>     index:    1001,
 >     duration: "0.886",
->     url:      "media_w1360442349_1460.ts",
+>     url:      "media_w1360442349_1001.ts",
 >     title:    ""
 >   }, {
+>     index:    1002,
 >     duration: "0.835",
->     url:      "media_w1360442349_1461.ts",
+>     url:      "media_w1360442349_1002.ts",
 >     title:    ""
 >   }]
 > }
@@ -170,3 +176,4 @@ var file = "#EXTM3U...";
 M3U8.build( M3U8.parse(file) ); // -> "#EXTM3U...";
 
 ```
+
