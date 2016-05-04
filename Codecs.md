@@ -31,7 +31,14 @@ HTML の Audio や Video 要素には、 `video.canPlayType(type:String):String`
 
 ```js
 // AVC Main profile Lv3.0 + AAC-LC がデコードできるか確認します
-video.canPlayType('video/mp4; codecs="avc1.4D401E, mp4a.40.2"'); // -> "" or "maybe" or "probably"
+var video = document.createElement("video");
+
+video.canPlayType('application/x-mpegURL; codecs="avc1.4D401E, mp4a.40.2"');
+// -> "probably" (Safari, Chrome for Android)
+// -> "" (Chrome)
+
+video.canPlayType('video/mp4; codecs="avc1.4D401E, mp4a.40.2"');
+// -> "probably" (major browser)
 ```
 
 iPhone が対応している Audio/Video Codec は、iPhone の仕様ページ([例: iPhone 6s](http://www.apple.com/jp/iphone-6s/specs/))に記載されています。
