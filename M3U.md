@@ -23,11 +23,11 @@ M3U8 ファイルには役割が異なる2種類のフォーマットが存在�
 
 - `EXT-X-STREAM-INF` を持つファイルを MasterPlaylist と呼びます
     - MasterPlaylist をパースすると MasterPlaylistObject が得られます
-    - MasterPlaylist は IndexPlaylist の URL のリストです
+    - MasterPlaylistObject には複数の IndexPlaylist の URL がリストされています
 
 - `EXT-X-STREAM-INF` を持たないファイルを IndexPlaylist と呼びます
     - IndexPlaylist をパースすると IndexPlaylistObject  が得られます
-    - IndexPlaylist は ts ファイルのリストです
+    - IndexPlaylist には複数の ts ファイルの URL がリストされています
 
 ### MasterPlaylistObject
 
@@ -43,7 +43,7 @@ M3U8.parse(MasterPlaylist) は MasterPlaylistObject を返します。
 
 | MasterPlaylistStreamObject         |                               |
 |------------------------------------|-------------------------------|
-| **url**:String                     | m3u8 ファイルパス               |
+| **url**:String                     | IndexPlayList の URL (拡張子はm3u8)  |
 | **info**:String                    | `BANDWIDTH=710852,CODECS=...` |
 | **bandwidth**:String               | 帯域                          |
 | **codecs**:String                  | Video Codec                   |
@@ -75,7 +75,7 @@ M3U8.parse(IndexPlaylist) は IndexPlaylistObject を返します。
 | IndexPlaylistStreamObject          |                              |
 |------------------------------------|------------------------------|
 | **index**:UINT32                   | IndexPlaylistObject.sequence + data index |
-| **url**:String                     | m3u8 ファイルパス            |
+| **url**:String                     | ts ファイルの URL (拡張子は ts)  |
 | **duration**:String                | 長さ                         |
 | **title**:String                   | タイトル/曲目                |
 
