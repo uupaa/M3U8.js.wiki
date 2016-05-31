@@ -74,7 +74,7 @@ M3U8.parse(IndexPlaylist) は IndexPlaylistObject を返します。
 
 | IndexPlaylistStreamObject          |                              |
 |------------------------------------|------------------------------|
-| **index**:UINT32                   | tsファイルの通し番号<br>IndexPlaylistObject.sequence + data index |
+| **index**:UINT32                   | ts ファイルの通し番号<br>IndexPlaylistObject.sequence + ts file index |
 | **url**:String                     | ts ファイルの URL (拡張子は ts)  |
 | **duration**:String                | 長さ                         |
 | **title**:String                   | タイトル/曲目                |
