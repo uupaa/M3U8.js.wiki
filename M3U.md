@@ -64,7 +64,7 @@ M3U8.parse(IndexPlaylist) は IndexPlaylistObject を返します。
 |------------------------------------|-------------------------------|
 | **type**:String                    | "INDEX"                       |
 | **version**:UINT8 = 0              | EXT-X-VERSION の値            |
-| **end**:Boolean = false            | EXT-X-ENDLIST が有れば true   |
+| **live**:Boolean = false           | EXT-X-ENDLIST があれば false なければ true   |
 | **cache**:Boolean = false          | EXT-X-ALLOW-CACHE = "YES" が有れば true |
 | **duration**:Number = 0.0          | EXT-X-TARGETDURATION の値     |
 | **sequence**:UINT32 = 0             | EXT-X-MEDIA-SEQUENCE の値     |
@@ -139,7 +139,7 @@ console.dir( M3U8.parse(indexPlaylistString) );
 >   version:    3,
 >   duration:   2,
 >   sequence:   1000,
->   end:        false,
+>   live:       true,
 >   cache:      false,
 >   stream: [{
 >     index:    1000,
