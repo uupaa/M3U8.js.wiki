@@ -177,7 +177,7 @@ M3U8.build( M3U8.parse(file) ); // -> "#EXTM3U...";
 
 ```
 
-## M3U8.filer
+## M3U8.filter
 
 M3U8.filter(**playlist**:IndexPlaylistObject, **index**:UINT32 = 0, **threshold**:Number = 3.0):IndexPlaylistStreamObject は、
 Live形式の playlist の stream を最適化し、遅延時間を最小化します。Movie形式の playlist は最適化せずそのまま返します。
@@ -227,3 +227,6 @@ stream -> [
                                                            // 先に index で c.ts が除外されているため d.ts だけが残ります
 ]
 ```
+
+
+
