@@ -21,15 +21,16 @@ media_w1360442349_1461.ts\n\
 var indexPlaylistObject = M3U8.parse(m3u8); // -> { version: 3, duration: 2, stream: ... }
 
 indexPlaylistObject.version     // -> 3
-indexPlaylistObject.duration    // -> 2
+indexPlaylistObject.duration    // -> 2000
 indexPlaylistObject.sequence    // -> 1459
 
 var stream = indexPlaylistObject[0];
 
 stream.index                    // -> 1459
-stream.duration                 // -> "0.858"
+stream.duration                 // -> 858
 stream.url                      // -> "media_w1360442349_1459.ts"
 
 ```
 
 [M3U/M3U8 の使われ方についても御覧ください。](https://blogs.akamai.com/jp/2013/02/-1---http-live-streaminghls.html)
+
