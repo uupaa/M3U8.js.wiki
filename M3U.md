@@ -66,8 +66,8 @@ M3U8.parse(IndexPlaylist) は IndexPlaylistObject を返します。
 | **type**:String                    | "MOVIE" または "LIVE"         |
 | **version**:UINT8 = 0              | EXT-X-VERSION の値            |
 | **cache**:Boolean = false          | EXT-X-ALLOW-CACHE = "YES" が有れば true |
-| **duration**:Number = 0.0          | EXT-X-TARGETDURATION の値     |
-| **sequence**:UINT32 = 0             | EXT-X-MEDIA-SEQUENCE の値     |
+| **duration**:UINT32 = 0            | EXT-X-TARGETDURATION * 1000   |
+| **sequence**:UINT32 = 0             | EXT-X-MEDIA-SEQUENCE の値    |
 | **stream**:Array                   | `[IndexPlaylistStreamObject, ...]` |
 
 ### IndexPlaylistStreamObject
@@ -76,7 +76,7 @@ M3U8.parse(IndexPlaylist) は IndexPlaylistObject を返します。
 |------------------------------------|------------------------------|
 | **index**:UINT32                   | ts ファイルの通し番号<br>IndexPlaylistObject.sequence + ts file index |
 | **url**:String                     | ts ファイルの URL (拡張子は ts)  |
-| **duration**:String                | 長さ                         |
+| **duration**:UINT32                | 長さ(単位:ms)                |
 | **title**:String                   | タイトル/曲目                |
 
 
@@ -137,30 +137,30 @@ console.dir( M3U8.parse(indexPlaylistString) );
 > {
 >   type:       "LIVE",
 >   version:    3,
->   duration:   2,
+>   duration:   2000,           // 2 * 1000 -> 2000
 >   sequence:   1000,
 >   live:       true,
 >   cache:      false,
 >   stream: [{
 >     index:    1000,
->     duration: "0.858",
+>     duration: 858,            // 0.848 * 1000 -> 848
 >     url:      "media_w1360442349_1000.ts",
 >     title:    ""
 >   }, {
 >     index:    1001,
->     duration: "0.886",
+>     duration: 886,            // 0.886 * 1000 -> 886
 >     url:      "media_w1360442349_1001.ts",
 >     title:    ""
 >   }, {
 >     index:    1002,
->     duration: "0.835",
+>     duration: 835,            // 0.835 * 1000 -> 835
 >     url:      "media_w1360442349_1002.ts",
 >     title:    ""
 >   }]
 > }
 ```
 
-IndexPlaylist に `#EXT-X-ENDLIST` があると type は "MOVIE" になり、ない場合は "LIVE" になります。
+IndexPlaylist に `#EXT-X-ENDLIST` があれば type は "MOVIE" になります。無い場合は "LIVE" になります。
 
 ## M3U8.build
 
@@ -179,13 +179,13 @@ M3U8.build( M3U8.parse(file) ); // -> "#EXTM3U...";
 
 ## M3U8.filter
 
-M3U8.filter(**playlist**:IndexPlaylistObject, **index**:UINT32 = 0, **threshold**:Number = 3.0):IndexPlaylistStreamObject は、
+M3U8.filter(**playlist**:IndexPlaylistObject, **index**:UINT32 = 0, **threshold**:Number = 2500):IndexPlaylistStreamObject は、
 Live形式の playlist の stream を最適化し、遅延時間を最小化します。Movie形式の playlist は最適化せずそのまま返します。
 
 - ts.index が **index** 以下なら、その ts ファイルを stream から削除します
     - **index** を指定することで、再生済みの ts ファイルを stream の配列から除外することができます
     - 0 を指定すると除外しません
-- **threshold** には安全に再生できる最短の秒数(duration)を指定します
+- **threshold** には安全に再生できる最短の時間(duration)を指定します。単位はmsです
     - **threshold**を指定すると、Live再生の遅延時間を最小化するために以下の要領で stream から余計な ts ファイルを削除します
         - stream の配列を右方向(後方)から参照していき、ts ファイルの duration の合計が **threshold** を超えるか、配列の先頭に到達するまで検査します
         - duration の合計が **threshold** を越えた時点で安全に再生可能と判断し、そこより前(左側)にあるtsファイルを削除します
@@ -207,7 +207,7 @@ c.ts\n\
 #EXTINF:2.000,\n\
 d.ts';
 
-var threshold = 3.0;
+var threshold = 2500;
 var currentIndex = 102;
 var indexPlaylistObject = M3U8.parse(source);
 var stream = M3U8.filter(indexPlaylistObject, threshold, currentIndex)["stream"]; // a.ts, b.ts, c.ts がカットされる
@@ -216,17 +216,15 @@ var stream = M3U8.filter(indexPlaylistObject, threshold, currentIndex)["stream"]
 
 ```js
 indexPlaylistObject.stream -> [
-    { index: 100, url: "a.ts", title: "", duration: 2.0 }, // index の指定が102なので除外されます
-    { index: 101, url: "b.ts", title: "", duration: 2.0 }, // index の指定が102なので除外されます
-    { index: 102, url: "c.ts", title: "", duration: 2.0 }, // index の指定が102なので除外されます
-    { index: 103, url: "d.ts", title: "", duration: 2.0 },
+    { index: 100, url: "a.ts", title: "", duration: 2000 }, // index の指定が102なので除外されます
+    { index: 101, url: "b.ts", title: "", duration: 2000 }, // index の指定が102なので除外されます
+    { index: 102, url: "c.ts", title: "", duration: 2000 }, // index の指定が102なので除外されます
+    { index: 103, url: "d.ts", title: "", duration: 2000 },
 ]
 
 stream -> [
-    { index: 103, url: "d.ts", title: "", duration: 2.0 }, // threshold の指定は 3.0 なので本来は c.ts も残るはずですが
-                                                           // 先に index で c.ts が除外されているため d.ts だけが残ります
+    { index: 103, url: "d.ts", title: "", duration: 2000 }, // threshold の指定は 3.0 なので本来は c.ts も残るはずですが
+                                                            // 先に index で c.ts が除外されているため d.ts だけが残ります
 ]
 ```
-
-
 
