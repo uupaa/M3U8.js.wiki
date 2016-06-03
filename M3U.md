@@ -13,19 +13,20 @@ To invoke more easily, [it can also be placed in global.M3U](https://github.com/
 
 - [M3U8.parse](#m3u8parse) - convert M3U8 formated string to M3U8 Object.
 - [M3U8.build](#m3u8build) - convert M3U8 Object to M3U8 formated string.
+- [M3U8.filter](#m3u8build) - optimize M3U8 IndexPlaylist stream.
 
 
 ## M3U8.parse
 
 M3U8.parse(**str**:M3U8FormatString):MasterPlaylistObject|IndexPlaylistObject|null は、M3U8 フォーマット文字列をパースし MasterPlaylistObject または IndexPlaylistObject に変換します。変換に失敗すると null を返します。
 
-M3U8 ファイルには役割が異なる2種類のフォーマットが存在します。
+M3U8 ファイルには役割が異なる2種類のフォーマット(MasterIndex, IndexPlaylist)が存在します。
 
-- `EXT-X-STREAM-INF` を持つファイルを MasterPlaylist と呼びます
+- `EXT-X-STREAM-INF` を持つファイルが **MasterPlaylist** です
     - MasterPlaylist をパースすると MasterPlaylistObject が得られます
-    - MasterPlaylistObject には複数の IndexPlaylist の URL がリストされています
+    - MasterPlaylistObject には複数の ストリーム(IndexPlaylist) の URL がリストされています
 
-- `EXT-X-STREAM-INF` を持たないファイルを IndexPlaylist と呼びます
+- `EXT-X-STREAM-INF` を持たないファイルが **IndexPlaylist** です。ストリームとも呼ばれます
     - IndexPlaylist をパースすると IndexPlaylistObject  が得られます
     - IndexPlaylist には複数の ts ファイルの URL がリストされています
 
@@ -62,9 +63,8 @@ M3U8.parse(IndexPlaylist) は IndexPlaylistObject を返します。
 
 | IndexPlaylistObject                |                               |
 |------------------------------------|-------------------------------|
-| **type**:String                    | "INDEX"                       |
+| **type**:String                    | "MOVIE" または "LIVE"         |
 | **version**:UINT8 = 0              | EXT-X-VERSION の値            |
-| **live**:Boolean = false           | EXT-X-ENDLIST があれば false なければ true   |
 | **cache**:Boolean = false          | EXT-X-ALLOW-CACHE = "YES" が有れば true |
 | **duration**:Number = 0.0          | EXT-X-TARGETDURATION の値     |
 | **sequence**:UINT32 = 0             | EXT-X-MEDIA-SEQUENCE の値     |
@@ -112,12 +112,12 @@ console.dir( M3U8.parse(masterPlaylistString) );
 
 ### 例: IndexPlaylist のパース
 
-以下は ts ファイルを格納している IndexPlaylist をパースする例です。
+以下は Live 形式の IndexPlaylist をパースする例です。
 
 sequence が 1000 なら、`indexPlaylist.stream[0].index` は 1000 になり、`indexPlaylist.stream[1].index` は 1001 になります。
 
 ```js
-
+// #EXT-X-ENDLIST を持たない IndexPlaylist (live)
 var indexPlaylistString = '\n\
 #EXTM3U\n\
 #EXT-X-VERSION:3\n\
@@ -135,7 +135,7 @@ media_w1360442349_1002.ts\n\
 console.dir( M3U8.parse(indexPlaylistString) );
 
 > {
->   type:       "INDEX",
+>   type:       "LIVE",
 >   version:    3,
 >   duration:   2,
 >   sequence:   1000,
@@ -158,13 +158,13 @@ console.dir( M3U8.parse(indexPlaylistString) );
 >     title:    ""
 >   }]
 > }
-
 ```
 
+IndexPlaylist に `#EXT-X-ENDLIST` があると type は "MOVIE" になり、ない場合は "LIVE" になります。
 
 ## M3U8.build
 
-M3U8.build(**playList**:MasterPlaylistObject|IndexPlaylistObject):M3U8FormatString は **playList** を文字列に復元します。
+M3U8.build(**playlist**:MasterPlaylistObject|IndexPlaylistObject):M3U8FormatString は **playlist** を文字列に復元します。
 
 M3U8.parse() と逆の働きをします。
 
@@ -177,3 +177,53 @@ M3U8.build( M3U8.parse(file) ); // -> "#EXTM3U...";
 
 ```
 
+## M3U8.filer
+
+M3U8.filter(**playlist**:IndexPlaylistObject, **index**:UINT32 = 0, **threshold**:Number = 3.0):IndexPlaylistStreamObject は、
+Live形式の playlist の stream を最適化し、遅延時間を最小化します。Movie形式の playlist は最適化せずそのまま返します。
+
+- ts.index が **index** 以下なら、その ts ファイルを stream から削除します
+    - **index** を指定することで、再生済みの ts ファイルを stream の配列から除外することができます
+    - 0 を指定すると除外しません
+- **threshold** には安全に再生できる最短の秒数(duration)を指定します
+    - **threshold**を指定すると、Live再生の遅延時間を最小化するために以下の要領で stream から余計な ts ファイルを削除します
+        - stream の配列を右方向(後方)から参照していき、ts ファイルの duration の合計が **threshold** を超えるか、配列の先頭に到達するまで検査します
+        - duration の合計が **threshold** を越えた時点で安全に再生可能と判断し、そこより前(左側)にあるtsファイルを削除します
+
+先に **index** による除外を行い、残った ts に対して **threshold** による除外を行います。
+そのため、残った ts の duration の合計が **threshold** を下回る事があります。
+
+```js
+var source = '#EXTM3U\n\
+#EXT-X-VERSION:3\n\
+#EXT-X-TARGETDURATION:2\n\
+#EXT-X-MEDIA-SEQUENCE:100\n\
+#EXTINF:2.000,\n\
+a.ts\n\
+#EXTINF:2.000,\n\
+b.ts\n\
+#EXTINF:2.000,\n\
+c.ts\n\
+#EXTINF:2.000,\n\
+d.ts';
+
+var threshold = 3.0;
+var currentIndex = 102;
+var indexPlaylistObject = M3U8.parse(source);
+var stream = M3U8.filter(indexPlaylistObject, threshold, currentIndex)["stream"]; // a.ts, b.ts, c.ts がカットされる
+
+```
+
+```js
+indexPlaylistObject.stream -> [
+    { index: 100, url: "a.ts", title: "", duration: 2.0 }, // index の指定が102なので除外されます
+    { index: 101, url: "b.ts", title: "", duration: 2.0 }, // index の指定が102なので除外されます
+    { index: 102, url: "c.ts", title: "", duration: 2.0 }, // index の指定が102なので除外されます
+    { index: 103, url: "d.ts", title: "", duration: 2.0 },
+]
+
+stream -> [
+    { index: 103, url: "d.ts", title: "", duration: 2.0 }, // threshold の指定は 3.0 なので本来は c.ts も残るはずですが
+                                                           // 先に index で c.ts が除外されているため d.ts だけが残ります
+]
+```
