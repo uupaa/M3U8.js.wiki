@@ -13,7 +13,7 @@ To invoke more easily, [it can also be placed in global.M3U](https://github.com/
 
 - [M3U8.parse](#m3u8parse) - convert M3U8 formated string to M3U8 Object.
 - [M3U8.build](#m3u8build) - convert M3U8 Object to M3U8 formated string.
-- [M3U8.filter](#m3u8filter) - optimize M3U8 IndexPlaylist stream.
+- [M3U8.filter](#m3u8filter) - optimize live stream.
 
 
 ## M3U8.parse
