@@ -55,7 +55,8 @@ M3U8.parse(MasterPlaylist) は MasterPlaylistObject を返します。
 | **video.level**:String             | "1.3" 〜 "5.1" または "" |
 | **audio**:Object                   | `{ codec, profile }`  |
 | **audio.codec**:String             | "AAC", "MP3" または ""       |
-| **audio.profile**:String           | "AAC-LC", "HE-AAC", "HE-AAC v2" または "" |
+| **audio.profile**:String           | "AAC-LC", "HE-AAC", "HE-AAC v2", "MP3" または "" |
+| **audio.objectType**:UINT8         | 2(AAC-LC), 5(HE-AAC), 29(HE-AAC v2), 34(MP3) または 0 |
 
 ### IndexPlaylistObject
 
