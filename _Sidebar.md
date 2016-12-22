@@ -5,3 +5,4 @@
     - [FixedIndexPlaylist](./Examples#fixedindexplaylist)
 - [Codecs](./Codecs)
 - [Profile and Levels](./ProfileAndLevels)
+- [Change Log](./ChangeLog)
