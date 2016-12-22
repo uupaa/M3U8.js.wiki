@@ -64,7 +64,7 @@ M3U8.parse(IndexPlaylist) は IndexPlaylistObject を返します。
 
 | IndexPlaylistObject                |                               |
 |------------------------------------|-------------------------------|
-| **type**:String                    | "MOVIE" または "LIVE"         |
+| **type**:String                    | "VOD" または "LIVE"           |
 | **version**:UINT8 = 0              | EXT-X-VERSION の値            |
 | **cache**:Boolean = false          | EXT-X-ALLOW-CACHE = "YES" が有れば true |
 | **duration**:UINT32 = 0            | EXT-X-TARGETDURATION * 1000   |
@@ -161,7 +161,7 @@ console.dir( M3U8.parse(indexPlaylistString) );
 > }
 ```
 
-IndexPlaylist に `#EXT-X-ENDLIST` があれば type は "MOVIE" になります。無い場合は "LIVE" になります。
+IndexPlaylist に `#EXT-X-ENDLIST` があれば type は "VOD" になります。無い場合は "LIVE" になります。
 
 ## M3U8.build
 
@@ -181,7 +181,7 @@ M3U8.build( M3U8.parse(file) ); // -> "#EXTM3U...";
 ## M3U8.filter
 
 M3U8.filter(**playlist**:IndexPlaylistObject, **index**:UINT32 = 0, **threshold**:Number = 2500):IndexPlaylistStreamObject は、
-Live形式の playlist の stream を最適化し、遅延時間を最小化します。Movie形式の playlist は最適化せずそのまま返します。
+Live形式の playlist の stream を最適化し、遅延時間を最小化します。VOD形式の playlist (`#EXT-X-ENDLIST` を含む playlist)は最適化せずそのまま返します。
 
 - ts.index が **index** 以下なら、その ts ファイルを stream から削除します
     - **index** を指定することで、再生済みの ts ファイルを stream の配列から除外することができます
@@ -228,4 +228,3 @@ stream -> [
                                                             // 先に index で c.ts が除外されているため d.ts だけが残ります
 ]
 ```
-
