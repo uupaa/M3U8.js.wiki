@@ -32,13 +32,13 @@ mediaSegment0.tsID                          // -> 1459
 mediaSegment0.tsURL                         // -> "media_w1360442349_1459.ts"
 mediaSegment0.tsDuration                    // -> 858  (0.858 * 1000)(msec)
 mediaSegment0.tsTitle                       // -> ""
-mediaSegment0.tsRange.beginTime             // -> 0    (0.000 * 1000)(msec)
+mediaSegment0.tsRange.startTime             // -> 0    (0.000 * 1000)(msec)
 mediaSegment0.tsRange.endTime               // -> 858  (0.858 * 1000)(msec)
 
 mediaSegment1.tsID                          // -> 1460
 mediaSegment1.tsURL                         // -> "media_w1360442349_1460.ts"
 mediaSegment1.tsDuration                    // -> 886  (msec)
 mediaSegment1.tsTitle                       // -> ""
-mediaSegment1.tsRange.beginTime             // -> 858  (0.858 * 1000)(msec)
+mediaSegment1.tsRange.startTime             // -> 858  (0.858 * 1000)(msec)
 mediaSegment1.tsRange.endTime               // -> 1744 ((0.858 + 0.886) * 1000)(msec)
 ```
