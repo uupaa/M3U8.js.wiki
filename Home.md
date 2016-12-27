@@ -1,7 +1,7 @@
-M3U8.js は、HSL(HTTP Live Streaming) で使用する M3U/M3U8 フォーマット文字列を分解し復元する機能を提供します。
+M3U8.js は HLS(HTTP Live Streaming) で使用される M3U8 フォーマットの文字列を分解し復元する機能を提供します。
 
 
-以下は、IndexPlaylist (断片化されたファイル(ts file)を格納したリスト)を M3U.parse でパースする例です。
+以下は Media playlist (断片化されたメディアファイルを格納したリスト)を M3U8.parse で分解する例です。
 
 ```js
 var m3u8 = "\n\
@@ -18,19 +18,27 @@ media_w1360442349_1460.ts\n\
 media_w1360442349_1461.ts\n\
 ";
 
-var indexPlaylistObject = M3U8.parse(m3u8); // -> { version: 3, duration: 2, stream: ... }
+var mediaPlaylistObject = M3U8.parse(m3u8);
 
-indexPlaylistObject.version     // -> 3
-indexPlaylistObject.duration    // -> 2000
-indexPlaylistObject.sequence    // -> 1459
+mediaPlaylistObject.version                 // -> 3
+mediaPlaylistObject.targetDuration          // -> 2000 (2.0 * 1000)(msec)
+mediaPlaylistObject.mediaSequence           // -> 1459
+mediaPlaylistObject.mediaSegments.length    // -> 3
 
-var stream = indexPlaylistObject[0];
+var mediaSegment0 = mediaPlaylistObject.mediaSegments[0];
+var mediaSegment1 = mediaPlaylistObject.mediaSegments[1];
 
-stream.index                    // -> 1459
-stream.duration                 // -> 858
-stream.url                      // -> "media_w1360442349_1459.ts"
+mediaSegment0.tsURL                         // -> "media_w1360442349_1459.ts"
+mediaSegment0.tsIndex                       // -> 1459
+mediaSegment0.tsDuration                    // -> 858  (0.858 * 1000)(msec)
+mediaSegment0.tsTitle                       // -> ""
+mediaSegment0.tsRange.beginTime             // -> 0    (0.000 * 1000)(msec)
+mediaSegment0.tsRange.endTime               // -> 858  (0.858 * 1000)(msec)
 
+mediaSegment1.tsURL                         // -> "media_w1360442349_1460.ts"
+mediaSegment1.tsIndex                       // -> 1460
+mediaSegment1.tsDuration                    // -> 886  (msec)
+mediaSegment1.tsTitle                       // -> ""
+mediaSegment1.tsRange.beginTime             // -> 858  (0.858 * 1000)(msec)
+mediaSegment1.tsRange.endTime               // -> 1744 ((0.858 + 0.886) * 1000)(msec)
 ```
-
-[M3U/M3U8 の使われ方についても御覧ください。](https://blogs.akamai.com/jp/2013/02/-1---http-live-streaminghls.html)
-
