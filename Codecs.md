@@ -136,7 +136,7 @@ iPhone が対応している Audio/Video Codec は、iPhone の仕様ページ([
 >         - 最大35Mbps、1,280 x 720ピクセル、毎秒30フレーム、ulawオーディオ、.aviファイルフォーマットのPCMステレオオーディオ
 >
 
-## Select Codec
+## Select a media stream by device supported codec
 
 MasterPlayList には複数のストリームが提示される場合があります。
 
@@ -148,7 +148,8 @@ MasterPlayList には複数のストリームが提示される場合があり�
 #EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=649879,CODECS="mp4a.40.2, avc1.42c01e" index2.m3u8
 ```
 
-この MasterStreamObject は、以下の情報を提示しています。自分がデコード可能かつ適切なビットレートのストリームを選択する必要があります。
-
 - index1.m3u8 は Bitrate が 232370 で、 Main profile Lv 2.1, AAC-LC
 - index2.m3u8 は Bitrate が 649879 で、 Baseline profile Lv3.0、 AAC-LC
+
+そのデバイスがサポートしているコーデックかつ適切なビットレートのストリームを選択する必要があります。
+
