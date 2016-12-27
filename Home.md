@@ -28,15 +28,15 @@ mediaPlaylistObject.mediaSegments.length    // -> 3
 var mediaSegment0 = mediaPlaylistObject.mediaSegments[0];
 var mediaSegment1 = mediaPlaylistObject.mediaSegments[1];
 
+mediaSegment0.tsID                          // -> 1459
 mediaSegment0.tsURL                         // -> "media_w1360442349_1459.ts"
-mediaSegment0.tsIndex                       // -> 1459
 mediaSegment0.tsDuration                    // -> 858  (0.858 * 1000)(msec)
 mediaSegment0.tsTitle                       // -> ""
 mediaSegment0.tsRange.beginTime             // -> 0    (0.000 * 1000)(msec)
 mediaSegment0.tsRange.endTime               // -> 858  (0.858 * 1000)(msec)
 
+mediaSegment1.tsID                          // -> 1460
 mediaSegment1.tsURL                         // -> "media_w1360442349_1460.ts"
-mediaSegment1.tsIndex                       // -> 1460
 mediaSegment1.tsDuration                    // -> 886  (msec)
 mediaSegment1.tsTitle                       // -> ""
 mediaSegment1.tsRange.beginTime             // -> 858  (0.858 * 1000)(msec)
