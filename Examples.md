@@ -1,14 +1,11 @@
-## TypicalIndexPlaylist
+## Live Media stream
 
-よく見かける IndexPlaylist の例です。
-
-このリストから以下の情報が分かります。
-
-- `#EXTINF` が3つあります
-- `#EXT-X-MEDIA-SEQUENCE:370` から 370番目のファイルが格納されている事を示しています
-- `#EXTINF:1.052, media_w1457153622_370.ts` から 約1.052秒のファイルを格納した *370.ts ファイルがある事を示しています
+Live Media playlist の例です。
 
 ```
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:2
 #EXT-X-MEDIA-SEQUENCE:370
 #EXTINF:1.052,
 media_w1457153622_370.ts
@@ -18,8 +15,18 @@ media_w1457153622_371.ts
 media_w1457153622_372.ts
 ```
 
+この playlist から幾つかの情報が分かります。
 
-## FixedIndexPlaylist
+- `#EXT-X-ENDLIST` が無いため Live 配信です。再生を続ける場合は定期的に m3u8 を再取得する必要があります
+    - `#EXT-X-TARGETDURATION:2` とあるので 1〜3秒周期で取得すると良いでしょう
+- `#EXT-X-TARGETDURATION:2` とあるので各media segment の duration の最大値は2秒です
+- `#EXT-X-MEDIA-SEQUENCE:370` とあるため、Live配信を開始してから370個のmedia segment が作成されました
+    - Live を開始してからどれぐらい時間が経過しているかは不明です
+- `#EXTINF` が3つあるため、サーバに Media segment が3つ存在します。利用可能な時間は残り5〜6秒ほどで、暫く放置すると404になります
+    - `#EXTINF:1.052` と `media_w1457153622_370.ts` の2行から 約1.052秒のファイルを格納した media_w1457153622_370.ts ファイルがサーバ上に存在する事を示しています
+
+
+## VOD Media stream
 
 [BigBuckBunny_320x180.mp4](https://peach.blender.org/download/) を 以下の ffmpeg コマンドで `stream/a***.ts` と `stream/playlist.m3u8` にセグメント化した際の `stream/playlist.m3u8` の内容です。
 
@@ -27,7 +34,7 @@ media_w1457153622_372.ts
 ffmpeg -i BigBuckBunny_320x180.mp4 -vcodec libx264 -movflags faststart -vprofile baseline -level 3.0 -g 150 -b:v 519k -acodec libfdk_aac -b:a 63.4k -ar 44100 -flags +loop-global_header -map 0 -bsf h264_mp4toannexb -f segment -segment_format mpegts -segment_time 5 -segment_list stream/playlist.m3u8 stream/a%03d.ts
 ```
 
-このリストは `#EXT-X-ENDLIST` を含んでおり、これ単体で完結した状態(Fixed)の IndexPlaylist です。
+このリストは `#EXT-X-ENDLIST` を含んでいるため VOD MediaPlaylist になります。
 
 ```
 #EXTM3U
@@ -271,3 +278,4 @@ a115.ts
 a116.ts
 #EXT-X-ENDLIST
 ```
+
