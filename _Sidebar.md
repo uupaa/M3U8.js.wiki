@@ -1,9 +1,9 @@
 [Overview](./Home)
 
 - [API Spec](./M3U8)
-    - [MasterStreamObject.Codecs](./MasterStreamObject.Codecs)
+    - [Codecs](./Codecs)
+    - [Profile and Levels](./Codecs#profile-and-levels)
 - [Examples](./Examples)
     - [Live Media stream](./Examples#live-media-stream)
     - [VOD Media stream](./Examples#vod-media-stream)
-- [Profile and Levels](./ProfileAndLevels)
 - [Change Log](./ChangeLog)
