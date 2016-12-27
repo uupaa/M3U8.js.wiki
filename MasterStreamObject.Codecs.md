@@ -1,4 +1,4 @@
-このエントリでは m3u/m3u8 playlist に現れるコーデックについて説明します。
+このエントリでは MasterStreamObject.codecs について説明します。
 
 ## Codec の10進/16進表記について
 
@@ -71,7 +71,7 @@ MasterPlayList には複数のストリームが提示される場合があり�
 #EXT-X-STREAM-INF:PROGRAM-ID=1,BANDWIDTH=649879,CODECS="mp4a.40.2, avc1.42c01e" index2.m3u8
 ```
 
-この MasterPlayList は、以下の情報を提示しています。自分がデコード可能かつ適切なビットレートのストリームを選択する必要があります。
+この MasterStreamObject は、以下の情報を提示しています。自分がデコード可能かつ適切なビットレートのストリームを選択する必要があります。
 
 - index1.m3u8 は Bitrate が 232370 で、 Main profile Lv 2.1, AAC-LC
 - index2.m3u8 は Bitrate が 649879 で、 Baseline profile Lv3.0、 AAC-LC
