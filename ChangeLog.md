@@ -1,7 +1,7 @@
 # Version 6.0.0
 
-- IndexPlaylistObject.type:String の返す値に "NRTLIVE" を追加しました
-    - NRTLIVE は `#EXT-TARGETDURATION` が 2秒以下の LIVE が該当します
+- IndexPlaylistObject.type:String の返す値に "NRTLIVE" (near-real-time live) を追加しました
+    - NRTLIVE は `#EXT-TARGETDURATION` が2秒以下の LIVE の場合に設定されます
 
 # version 4.0.0
 
